@@ -185,16 +185,3 @@ button:disabled { opacity: .5; cursor: wait; }
 .prompt-marker { flex: 0 0 auto; color: var(--muted); }
 #tx-data { flex: 1; min-width: 1ch; min-height: 1.55em; white-space: pre-wrap; overflow-wrap: anywhere; outline: none; border: 0; background: transparent; caret-color: var(--phosphor); color: var(--phosphor); }
 #tx-data:empty::before { content: attr(data-placeholder); color: var(--muted); opacity: .65; pointer-events: none; }
-
-#pin-guide { color: var(--phosphor); cursor: pointer; }
-#pins { width: min(34rem, calc(100% - 1rem)); max-height: 90dvh; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-solid); color: var(--text); }
-#pins::backdrop { background: #000a; }
-#pins header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-#pins h2 { margin: 0; font-size: 20px; }
-#pins p { font-size: 14px; margin: 8px 0 0; }
-#pins nav { display: flex; gap: 6px; margin: 12px 0; }
-#pins nav button { cursor: pointer; }
-#pins [aria-pressed="true"] { background: var(--invert-bg); color: var(--invert-text); }
-#pins figure { margin: 0; }
-#pins form button { cursor: pointer; }
-#pins svg { display: block; width: 100%; height: auto; background: var(--bg); border-radius: 8px; font: 600 17px var(--mono); }
