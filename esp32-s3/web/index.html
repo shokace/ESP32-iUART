@@ -20,6 +20,7 @@
   <div class="pills">
     <span class="pill" id="link"><i class="dot"></i><span>connecting…</span></span>
     <span class="pill" id="ip" title="Address of this console">–</span>
+    <button type="button" class="pill" id="pin-guide" disabled aria-haspopup="dialog" aria-controls="pins">GPIO pins</button>
     <span class="pill" id="rssi" title="Wi-Fi signal">–</span>
     <span class="pill hide-sm" id="uptime" title="Uptime">–</span>
   </div>
@@ -75,6 +76,12 @@
   <span>3.3 V inputs only · share GND · <span id="retained">0 bytes retained</span></span>
 </footer>
 
+<dialog id="pins" aria-labelledby="pin-title">
+  <header><h2 id="pin-title">ESP32-S3 wiring</h2><form method="dialog"><button class="pill">Close</button></form></header>
+  <nav aria-label="Wiring channel"></nav>
+  <figure></figure>
+  <p id="wire-note"></p>
+</dialog>
 <script src="app.js"></script>
 </body>
 </html>

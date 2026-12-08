@@ -24,6 +24,7 @@
     st.ports.forEach((_, i) => { states[i] ||= fresh(); });
     $('board').textContent = st.board;
     $('ip').textContent = st.ip;
+    $('pin-guide').disabled = !st.ports.length;
     $('rssi').textContent = st.mode === 'ap' ? 'setup hotspot' : `${st.rssi} dBm`;
     $('uptime').textContent = `up ${Math.floor(st.uptime / 60)}m`;
     $('network-summary').textContent = st.mode === 'ap' ? '· connect to your network' : `· ${st.ssid}`;
@@ -47,6 +48,53 @@
     }
     render(); link(true);
   }
+  const pins = $('pins');
+  pins.querySelector('figure').innerHTML = `<svg viewBox="0 0 404 196" role="img" aria-labelledby="wire-title">
+      <title id="wire-title"></title>
+      <rect x="8" y="12" width="156" height="180" rx="9" fill="#194e48"/>
+      <path d="M20 27h132M20 174h132" stroke="#ceac69" stroke-width="6" stroke-dasharray="6 8"/>
+      <rect x="19" y="44" width="43" height="95" rx="4" fill="#c9dad4"/>
+      <path d="M25 67V52h6v11h6V52h6v11h6V52h6" fill="none" stroke="#38635a" stroke-width="3"/>
+      <text x="40" y="104" text-anchor="middle" fill="#183c36">S3</text>
+      <text x="20" y="161" fill="white">ESP32-S3</text>
+      <rect x="244" y="36" width="152" height="134" rx="9" fill="#283442"/>
+      <text id="wire-peer" x="252" y="60" fill="white"></text>
+      <path d="M164 81h80m-80 31h80m-80 31h80" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <path d="m188 76-8 5 8 5m31 21 8 5-8 5" fill="none" stroke="var(--text)" stroke-width="3"/>
+      <g fill="white">
+        <text x="150" y="86" text-anchor="end" id="wire-rx"></text>
+        <text x="150" y="117" text-anchor="end" id="wire-tx"></text>
+        <text x="150" y="148" text-anchor="end">GND</text>
+        <text x="252" y="86">TX</text><text x="252" y="117">RX</text><text x="252" y="148">GND</text>
+      </g>
+    </svg>`;
+
+  function showWiring(index) {
+    const port = status.ports[index];
+    const usb = port.name === 'COM';
+    const peer = usb ? 'USB bridge' : 'Target UART';
+    $('wire-peer').textContent = peer;
+    $('wire-rx').textContent = 'RX IO' + port.rx;
+    $('wire-tx').textContent = 'TX IO' + port.tx;
+    $('wire-title').textContent = `${port.name}: ESP32 RX GPIO ${port.rx} receives from ${peer} TX. ESP32 TX GPIO ${port.tx} sends to ${peer} RX. Shared ground.`;
+    $('wire-note').textContent = usb
+      ? 'Use the COM USB port. Its onboard bridge carries RX and TX to the host over the cable.'
+      : `For capture, connect target TX to GPIO ${port.rx} and share GND. To send, connect GPIO ${port.tx} to target RX. Use 3.3 V UART logic.`;
+    pins.querySelectorAll('nav button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+  }
+  $('pin-guide').onclick = () => {
+    const nav = pins.querySelector('nav');
+    nav.replaceChildren();
+    status.ports.forEach((port, i) => {
+      const button = document.createElement('button');
+      button.className = 'pill';
+      button.textContent = port.name === 'COM' ? 'USB COM' : 'Channel ' + port.name;
+      button.onclick = () => showWiring(i);
+      nav.append(button);
+    });
+    showWiring(selected);
+    pins.showModal();
+  };
   function addEvent(state, direction, bytes, offset = 0, outcome = '') {
     const event = {direction, bytes, offset, outcome, time: new Date().toLocaleTimeString()};
     state.events.push(event); state.eventBytes += bytes.length;
