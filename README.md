@@ -1,3 +1,17 @@
+# ESP32-S3 UART sniffer
+
+This fork tracks a three-channel ESP32-S3 serial console. Open `http://uart-sniffer.local` on the board’s Wi-Fi network. The [S3 frontend](esp32-s3/web/) contains the HTML, CSS, and JavaScript served by the board, including the high-contrast baud, view, input, and line-ending menus.
+
+| Channel | ESP32-S3 RX | ESP32-S3 TX |
+| --- | --- | --- |
+| A | GPIO 16 | GPIO 18 |
+| B | GPIO 17 | GPIO 21 |
+| COM | GPIO 44 | GPIO 43 |
+
+The S3 frontend uses the custom sketch’s per-channel capture and transmit API. Rebuilding the S3 firmware requires that sketch. The `iUART/` sketch, downloads, and build instructions below target the upstream WROOM-32 and XIAO ESP32-C6 boards.
+
+## Upstream project
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset=".github/readme/banner-light.svg">
   <img src=".github/readme/banner-dark.svg" alt="iUART — A wireless serial console for any UART device" width="100%">
