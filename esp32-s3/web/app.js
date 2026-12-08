@@ -185,19 +185,18 @@
     const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
     const entry = addEvent(states[port], 'TX', bytes, 0, 'pending');
     render();
-    txPending = true; $('tx-send').disabled = true;
+    txPending = true;
     try {
       const result = await (await post(`/api/send?port=${port}`, new URLSearchParams({hex}))).json();
       if (result.queued !== bytes.length || result.port !== port) throw new Error('Unexpected send response');
       entry.outcome = 'queued';
       if ($('tx-data').innerText === draft) $('tx-data').textContent = '';
-      if (document.activeElement === $('tx-send')) $('tx-data').focus();
       $('tx-result').textContent = `${bytes.length} bytes queued to ${name}. This confirms local queuing, not receipt by the target.`;
       lastStatus = 0; render();
     } catch (error) {
       entry.outcome = 'unconfirmed'; render();
       $('tx-result').textContent = `Send not confirmed: ${error.message} No automatic retry; check the target before resending.`;
-    } finally { txPending = false; $('tx-send').disabled = false; }
+    } finally { txPending = false; }
   });
   $('view').addEventListener('change', render);
   $('autoscroll').addEventListener('change', render);
