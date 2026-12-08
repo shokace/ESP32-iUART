@@ -132,8 +132,8 @@ button, select, textarea { font: inherit; color: inherit; }
 .screen .ts { color: var(--muted); text-shadow: none; }
 .screen .sent { color: var(--text); text-shadow: none; }
 .screen .sys { color: var(--muted); text-shadow: none; font-style: italic; }
-.screen::-webkit-scrollbar { width: 10px; }
-.screen::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+#transcript::-webkit-scrollbar { width: 10px; }
+#transcript::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
 
 .keys { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 10px; }
 .keys button { min-width: 44px; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--chip); font: 500 12px/1 var(--mono); color: var(--text-2); cursor: pointer; transition: transform 0.15s, border-color 0.2s; }
@@ -178,10 +178,11 @@ button:disabled { opacity: .5; cursor: wait; }
 .screen .traffic-label { color: var(--muted); font-size: 11px; text-shadow: none; }
 
 .terminal-form { height: 100%; margin: 0; }
-#screen { white-space: normal; cursor: text; }
+#screen { display: flex; flex-direction: column; overflow: hidden; white-space: normal; cursor: text; }
 #screen::after { content: none; }
-#transcript { white-space: pre-wrap; overflow-wrap: anywhere; }
-.terminal-prompt { display: flex; align-items: baseline; white-space: pre-wrap; }
+#transcript { flex: 1; min-height: 0; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-prompt { display: flex; flex: none; align-items: start; padding-top: 6px; border-top: 1px solid var(--line-soft); white-space: pre-wrap; }
 .prompt-marker { flex: 0 0 auto; color: var(--muted); }
-#tx-data { flex: 1; min-width: 1ch; min-height: 1.55em; white-space: pre-wrap; overflow-wrap: anywhere; outline: none; border: 0; background: transparent; caret-color: var(--phosphor); color: var(--phosphor); }
+#tx-data { flex: 1; min-width: 1ch; height: 1.55em; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; outline: none; border: 0; background: transparent; caret-color: var(--phosphor); color: var(--phosphor); }
 #tx-data:empty::before { content: attr(data-placeholder); color: var(--muted); opacity: .65; pointer-events: none; }
+@media (max-width: 640px) { #tx-data { height: 3.1em; } }

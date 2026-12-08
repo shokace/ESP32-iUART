@@ -89,9 +89,10 @@
         row.appendChild(document.createTextNode(data + (data.endsWith('\n') ? '' : '\n')));
         fragment.appendChild(row);
       }
-      $('transcript').replaceChildren(fragment);
+      const transcript = $('transcript');
+      transcript.replaceChildren(fragment);
       $('screen').dataset.selected = String(selected); $('screen').dataset.view = $('view').value;
-      if ($('autoscroll').checked) $('screen').scrollTop = $('screen').scrollHeight;
+      if ($('autoscroll').checked) transcript.scrollTop = transcript.scrollHeight;
     }
     $('tx-destination').textContent = p.name === 'COM' ? 'To USB COM host' : `To ${p.name} · TX GPIO${p.tx}`;
     $('capture-note').textContent = p.name === 'COM' ? 'RX and TX through the COM USB cable · 8N1' : `RX GPIO${p.rx} · TX GPIO${p.tx} → target RX · 8N1 · connect only one TX driver per signal`;
@@ -162,7 +163,7 @@
   });
   $('screen').addEventListener('click', e => {
     // Keep history selectable; clicking blank terminal space returns to its prompt.
-    if (e.target === $('screen') && !window.getSelection().toString()) $('tx-data').focus();
+    if ((e.target === $('screen') || e.target === $('transcript')) && !window.getSelection().toString()) $('tx-data').focus();
   });
   $('tx-data').addEventListener('input', () => {
     if ($('tx-data').innerText.length > 4096) {
